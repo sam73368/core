@@ -117,6 +117,11 @@ import kotlin.random.Random
  * Modified from [ViMusic](https://github.com/vfsfitvnm/ViMusic)
  */
 object YouTube {
+    private suspend inline fun <T> runCatchingCancellable(crossinline block: suspend () -> T): Result<T> =
+        withContext(Dispatchers.IO) {
+            moe.rukamori.archivetune.innertube.runCatchingCancellable { block() }
+        }
+
     private const val BROWSE_ID_EXPLORE = "FEmusic_explore"
     private const val BROWSE_ID_NEW_RELEASE_ALBUMS = "FEmusic_new_releases_albums"
     private const val BROWSE_ID_MOODS_AND_GENRES = "FEmusic_moods_and_genres"
@@ -2964,7 +2969,7 @@ object YouTube {
 
     suspend fun getMediaInfo(videoId: String): Result<MediaInfo> =
         runCatchingCancellable {
-            return innerTube.getMediaInfo(videoId)
+            innerTube.getMediaInfo(videoId).getOrThrow()
         }
 
     /**
