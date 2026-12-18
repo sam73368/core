@@ -23,7 +23,6 @@ import moe.rukamori.archivetune.innertube.models.YTItem
 import moe.rukamori.archivetune.innertube.models.getItems
 import moe.rukamori.archivetune.innertube.models.isMusicVideoItem
 import moe.rukamori.archivetune.innertube.models.oddElements
-import java.util.Locale
 
 enum class ArtistSectionLayout {
     LIST,
@@ -47,7 +46,7 @@ val ArtistSection.isInlineCarousel: Boolean
     get() {
         if (layout != ArtistSectionLayout.GRID || moreEndpoint == null) return false
         if (items.isEmpty()) return false
-        val normalizedTitle = title.trim().lowercase(Locale.ROOT)
+        val normalizedTitle = title.trim().lowercase()
         if (normalizedTitle.isEmpty()) return false
         val playlistCarousel = items.all { it is PlaylistItem }
         if (playlistCarousel) return true
